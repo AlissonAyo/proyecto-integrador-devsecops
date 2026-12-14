@@ -1,0 +1,64 @@
+{
+  "generated_at_utc": "2026-11-30T17:33:42.239272+00:00",
+  "random_state": 42,
+  "selected_model_name": "logreg_balanced_C5.0",
+  "selected_algorithm": "LogisticRegression (OvR)",
+  "hyperparams": {
+    "C": 5.0,
+    "class_weight": "balanced",
+    "max_iter": 2000
+  },
+  "uses_class_weight": true,
+  "selection_criterion": "f1_macro_opt on val (tie-break: f1_micro_opt, -hamming_loss_opt)",
+  "classes": [
+    "A01:2025",
+    "A02:2025",
+    "A03:2025",
+    "A04:2025",
+    "A05:2025",
+    "A07:2025",
+    "A08:2025",
+    "API1:2023",
+    "API2:2023",
+    "API4:2023",
+    "API7:2023",
+    "API8:2023"
+  ],
+  "thresholds": {
+    "A01:2025": 0.3,
+    "A02:2025": 0.45,
+    "A03:2025": 0.8,
+    "A04:2025": 0.45,
+    "A05:2025": 0.75,
+    "A07:2025": 0.65,
+    "A08:2025": 0.5,
+    "API1:2023": 0.5,
+    "API2:2023": 0.65,
+    "API4:2023": 0.65,
+    "API7:2023": 0.6,
+    "API8:2023": 0.65
+  },
+  "val_metrics_default_05": {
+    "precision_macro": 0.588,
+    "recall_macro": 0.7698,
+    "f1_macro": 0.6456,
+    "precision_micro": 0.6105,
+    "recall_micro": 0.7436,
+    "f1_micro": 0.6705,
+    "hamming_loss": 0.0424
+  },
+  "val_metrics_optimized_thresholds": {
+    "precision_macro": 0.8028,
+    "recall_macro": 0.7887,
+    "f1_macro": 0.7702,
+    "precision_micro": 0.7763,
+    "recall_micro": 0.7564,
+    "f1_micro": 0.7662,
+    "hamming_loss": 0.0268
+  },
+  "artifacts": {
+    "model": "artifacts/model.joblib",
+    "feature_pipeline": "artifacts/feature_pipeline.joblib",
+    "label_binarizer": "artifacts/label_binarizer.joblib"
+  }
+}

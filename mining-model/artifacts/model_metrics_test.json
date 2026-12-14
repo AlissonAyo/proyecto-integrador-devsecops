@@ -1,0 +1,294 @@
+{
+  "generated_at_utc": "2026-12-14T23:37:39.224531+00:00",
+  "evaluation_split": "test",
+  "test_sample_count": 170,
+  "selected_model_name": "logreg_balanced_C5.0",
+  "hyperparams": {
+    "C": 5.0,
+    "class_weight": "balanced",
+    "max_iter": 2000
+  },
+  "thresholds_source": "artifacts/model_metadata.json (calibrated on val; unchanged)",
+  "thresholds": {
+    "A01:2025": 0.8,
+    "A02:2025": 0.8,
+    "A03:2025": 0.8,
+    "A04:2025": 0.5,
+    "A05:2025": 0.7,
+    "A07:2025": 0.8,
+    "A08:2025": 0.5,
+    "API1:2023": 0.7,
+    "API2:2023": 0.8,
+    "API4:2023": 0.85,
+    "API7:2023": 0.55,
+    "API8:2023": 0.9
+  },
+  "metrics_test": {
+    "precision_macro": 0.6615,
+    "recall_macro": 0.6027,
+    "f1_macro": 0.6171,
+    "precision_micro": 0.8133,
+    "recall_micro": 0.604,
+    "f1_micro": 0.6932,
+    "hamming_loss": 0.0265
+  },
+  "metrics_val_reference": {
+    "precision_macro": 0.7903,
+    "recall_macro": 0.6355,
+    "f1_macro": 0.6485,
+    "precision_micro": 0.7125,
+    "recall_micro": 0.6129,
+    "f1_micro": 0.659,
+    "hamming_loss": 0.0298
+  },
+  "test_minus_val": {
+    "precision_macro": -0.1288,
+    "recall_macro": -0.0328,
+    "f1_macro": -0.0314,
+    "precision_micro": 0.1008,
+    "recall_micro": -0.0089,
+    "f1_micro": 0.0342,
+    "hamming_loss": -0.0033
+  },
+  "per_class_test": [
+    {
+      "owasp_category": "A01:2025",
+      "support_true": 12,
+      "predicted_positive": 12,
+      "tn": 155,
+      "fp": 3,
+      "fn": 3,
+      "tp": 9,
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1": 0.75
+    },
+    {
+      "owasp_category": "A02:2025",
+      "support_true": 16,
+      "predicted_positive": 7,
+      "tn": 152,
+      "fp": 2,
+      "fn": 11,
+      "tp": 5,
+      "precision": 0.7143,
+      "recall": 0.3125,
+      "f1": 0.4348
+    },
+    {
+      "owasp_category": "A03:2025",
+      "support_true": 5,
+      "predicted_positive": 5,
+      "tn": 163,
+      "fp": 2,
+      "fn": 2,
+      "tp": 3,
+      "precision": 0.6,
+      "recall": 0.6,
+      "f1": 0.6
+    },
+    {
+      "owasp_category": "A04:2025",
+      "support_true": 14,
+      "predicted_positive": 14,
+      "tn": 155,
+      "fp": 1,
+      "fn": 1,
+      "tp": 13,
+      "precision": 0.9286,
+      "recall": 0.9286,
+      "f1": 0.9286
+    },
+    {
+      "owasp_category": "A05:2025",
+      "support_true": 24,
+      "predicted_positive": 14,
+      "tn": 145,
+      "fp": 1,
+      "fn": 11,
+      "tp": 13,
+      "precision": 0.9286,
+      "recall": 0.5417,
+      "f1": 0.6842
+    },
+    {
+      "owasp_category": "A07:2025",
+      "support_true": 4,
+      "predicted_positive": 0,
+      "tn": 166,
+      "fp": 0,
+      "fn": 4,
+      "tp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "owasp_category": "A08:2025",
+      "support_true": 5,
+      "predicted_positive": 5,
+      "tn": 165,
+      "fp": 0,
+      "fn": 0,
+      "tp": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "owasp_category": "API1:2023",
+      "support_true": 5,
+      "predicted_positive": 5,
+      "tn": 163,
+      "fp": 2,
+      "fn": 2,
+      "tp": 3,
+      "precision": 0.6,
+      "recall": 0.6,
+      "f1": 0.6
+    },
+    {
+      "owasp_category": "API2:2023",
+      "support_true": 4,
+      "predicted_positive": 0,
+      "tn": 166,
+      "fp": 0,
+      "fn": 4,
+      "tp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "owasp_category": "API4:2023",
+      "support_true": 4,
+      "predicted_positive": 3,
+      "tn": 166,
+      "fp": 0,
+      "fn": 1,
+      "tp": 3,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571
+    },
+    {
+      "owasp_category": "API7:2023",
+      "support_true": 4,
+      "predicted_positive": 6,
+      "tn": 164,
+      "fp": 2,
+      "fn": 0,
+      "tp": 4,
+      "precision": 0.6667,
+      "recall": 1.0,
+      "f1": 0.8
+    },
+    {
+      "owasp_category": "API8:2023",
+      "support_true": 4,
+      "predicted_positive": 4,
+      "tn": 165,
+      "fp": 1,
+      "fn": 1,
+      "tp": 3,
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1": 0.75
+    }
+  ],
+  "confusion_matrices": [
+    {
+      "owasp_category": "A01:2025",
+      "tn": 155,
+      "fp": 3,
+      "fn": 3,
+      "tp": 9
+    },
+    {
+      "owasp_category": "A02:2025",
+      "tn": 152,
+      "fp": 2,
+      "fn": 11,
+      "tp": 5
+    },
+    {
+      "owasp_category": "A03:2025",
+      "tn": 163,
+      "fp": 2,
+      "fn": 2,
+      "tp": 3
+    },
+    {
+      "owasp_category": "A04:2025",
+      "tn": 155,
+      "fp": 1,
+      "fn": 1,
+      "tp": 13
+    },
+    {
+      "owasp_category": "A05:2025",
+      "tn": 145,
+      "fp": 1,
+      "fn": 11,
+      "tp": 13
+    },
+    {
+      "owasp_category": "A07:2025",
+      "tn": 166,
+      "fp": 0,
+      "fn": 4,
+      "tp": 0
+    },
+    {
+      "owasp_category": "A08:2025",
+      "tn": 165,
+      "fp": 0,
+      "fn": 0,
+      "tp": 5
+    },
+    {
+      "owasp_category": "API1:2023",
+      "tn": 163,
+      "fp": 2,
+      "fn": 2,
+      "tp": 3
+    },
+    {
+      "owasp_category": "API2:2023",
+      "tn": 166,
+      "fp": 0,
+      "fn": 4,
+      "tp": 0
+    },
+    {
+      "owasp_category": "API4:2023",
+      "tn": 166,
+      "fp": 0,
+      "fn": 1,
+      "tp": 3
+    },
+    {
+      "owasp_category": "API7:2023",
+      "tn": 164,
+      "fp": 2,
+      "fn": 0,
+      "tp": 4
+    },
+    {
+      "owasp_category": "API8:2023",
+      "tn": 165,
+      "fp": 1,
+      "fn": 1,
+      "tp": 3
+    }
+  ],
+  "error_counts": {
+    "false_positive": 14,
+    "false_negative": 40
+  },
+  "artifacts": {
+    "per_class_metrics": "data\\processed\\features\\per_class_metrics_test.csv",
+    "confusion_matrices": "data\\processed\\features\\confusion_matrices_test.csv",
+    "error_analysis": "data\\processed\\features\\error_analysis_test.csv"
+  }
+}

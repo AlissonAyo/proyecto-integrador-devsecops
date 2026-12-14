@@ -1,0 +1,110 @@
+name: Integración post-merge
+
+# Etapas 4, 5 y 6 del flujo (sección 5): controles sobre el código YA integrado en cada rama.
+#   dev  -> compilación, unitarias, integración y análisis de seguridad del código integrado
+#   test -> además pruebas funcionales, de API y de autenticación sobre el stack completo
+#   main -> además registro de la versión estable (tag + release con los reportes)
+# El resultado en test es requisito para promover a main (lo verifica "Validación final de seguridad").
+
+on:
+  push:
+    branches: [dev, test, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: post-merge-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  analisis-seguridad:
+    name: Análisis de seguridad del código integrado
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: mining-model/requirements-runtime.txt
+
+      - name: Instalar VulnMiner
+        run: |
+          python -m pip install -r mining-model/requirements-runtime.txt
+          python -m pip install --no-deps -e mining-model
+
+      - name: Verificar integridad de los artefactos del modelo
+        working-directory: mining-model/artifacts
+        run: sha256sum --check --strict SHA256SUMS
+
+      - name: Analizar los cambios integrados
+        env:
+          ANTES: ${{ github.event.before }}
+          COMMIT_SHA: ${{ github.sha }}
+          FAIL_ON: ${{ vars.VULNMINER_FAIL_ON || 'Alta' }}
+        run: |
+          if git cat-file -e "$ANTES^{commit}" 2>/dev/null; then
+            git diff -U0 "$ANTES" "$COMMIT_SHA" > cambios.diff
+          else
+            # Creación de la rama: no hay cambios nuevos integrados respecto a su origen
+            : > cambios.diff
+          fi
+          vulnminer scan . --exclude mining-model,docs,.github,scripts --diff cambios.diff \
+            --commit "$COMMIT_SHA" --fail-on "$FAIL_ON" --format json,html --output reportes
+
+      - name: Almacenar reporte
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-seguridad-${{ github.ref_name }}
+          path: reportes/
+          retention-days: 30
+          if-no-files-found: warn
+
+  pruebas:
+    name: Pruebas
+    needs: analisis-seguridad
+    uses: ./.github/workflows/controles-servicios.yml
+    with:
+      etapa: ${{ github.ref_name }}
+
+  version-estable:
+    name: Registrar versión estable
+    if: github.ref_name == 'main'
+    needs: [analisis-seguridad, pruebas]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Descargar reporte de seguridad
+        uses: actions/download-artifact@v4
+        with:
+          name: reporte-seguridad-main
+          path: reportes
+
+      - name: Crear tag y release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          ultimo=$(git tag --list 'v*' --sort=-v:refname | head -n1)
+          if [[ -z "$ultimo" ]]; then
+            nueva="v1.0.0"
+          else
+            IFS=. read -r mayor menor parche <<< "${ultimo#v}"
+            nueva="v${mayor}.$((menor + 1)).0"
+          fi
+          gh release create "$nueva" reportes/* --target "$COMMIT_SHA" --title "SecureShop $nueva" \
+            --notes "Versión estable promovida test -> main tras superar todos los controles DevSecOps. Commit: $COMMIT_SHA"
+          echo "Versión estable registrada: $nueva"

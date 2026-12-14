@@ -1,0 +1,26 @@
+cwe_id,cwe_name,owasp_top_10_2025,owasp_api_2023,cwe_reference_url,owasp_reference_url
+CWE-22,Path Traversal,A01:2025,,https://cwe.mitre.org/data/definitions/22.html,https://owasp.org/Top10/
+CWE-78,OS Command Injection,A05:2025,,https://cwe.mitre.org/data/definitions/78.html,https://owasp.org/Top10/
+CWE-79,Cross-site Scripting (XSS),A05:2025,,https://cwe.mitre.org/data/definitions/79.html,https://owasp.org/Top10/
+CWE-89,SQL Injection,A05:2025,,https://cwe.mitre.org/data/definitions/89.html,https://owasp.org/Top10/
+CWE-90,LDAP Injection,A05:2025,,https://cwe.mitre.org/data/definitions/90.html,https://owasp.org/Top10/
+CWE-94,Code Injection,A05:2025,,https://cwe.mitre.org/data/definitions/94.html,https://owasp.org/Top10/
+CWE-643,XPath Injection,A05:2025,,https://cwe.mitre.org/data/definitions/643.html,https://owasp.org/Top10/
+CWE-327,Broken or Risky Cryptographic Algorithm,A04:2025,,https://cwe.mitre.org/data/definitions/327.html,https://owasp.org/Top10/
+CWE-328,Use of Weak Hash,A04:2025,,https://cwe.mitre.org/data/definitions/328.html,https://owasp.org/Top10/
+CWE-330,Use of Insufficiently Random Values,A04:2025,,https://cwe.mitre.org/data/definitions/330.html,https://owasp.org/Top10/
+CWE-798,Use of Hard-coded Credentials,A04:2025,,https://cwe.mitre.org/data/definitions/798.html,https://owasp.org/Top10/
+CWE-287,Improper Authentication,A07:2025,API2:2023,https://cwe.mitre.org/data/definitions/287.html,https://owasp.org/Top10/
+CWE-306,Missing Authentication for Critical Function,A07:2025,API2:2023,https://cwe.mitre.org/data/definitions/306.html,https://owasp.org/Top10/
+CWE-347,Improper Verification of Cryptographic Signature,A07:2025,API2:2023,https://cwe.mitre.org/data/definitions/347.html,https://owasp.org/Top10/
+CWE-502,Deserialization of Untrusted Data,A08:2025,,https://cwe.mitre.org/data/definitions/502.html,https://owasp.org/Top10/
+CWE-639,Authorization Bypass Through User-Controlled Key,A01:2025,API1:2023,https://cwe.mitre.org/data/definitions/639.html,https://owasp.org/Top10/
+CWE-918,Server-Side Request Forgery (SSRF),A01:2025,API7:2023,https://cwe.mitre.org/data/definitions/918.html,https://owasp.org/Top10/
+CWE-16,Configuration,A02:2025,API8:2023,https://cwe.mitre.org/data/definitions/16.html,https://owasp.org/Top10/
+CWE-250,Execution with Unnecessary Privileges,A02:2025,,https://cwe.mitre.org/data/definitions/250.html,https://owasp.org/Top10/
+CWE-614,Sensitive Cookie in HTTPS Session Without 'Secure' Attribute,A02:2025,,https://cwe.mitre.org/data/definitions/614.html,https://owasp.org/Top10/
+CWE-942,Permissive Cross-domain Policy with Untrusted Domains,A02:2025,API8:2023,https://cwe.mitre.org/data/definitions/942.html,https://owasp.org/Top10/
+CWE-400,Uncontrolled Resource Consumption,,API4:2023,https://cwe.mitre.org/data/definitions/400.html,https://owasp.org/API-Security/editions/2023/en/0x11-t10/2023/en/0xa4-unrestricted-resource-consumption/
+CWE-770,Allocation of Resources Without Limits or Throttling,,API4:2023,https://cwe.mitre.org/data/definitions/770.html,https://owasp.org/API-Security/editions/2023/en/0x11-t10/2023/en/0xa4-unrestricted-resource-consumption/
+CWE-829,Inclusion of Functionality from Untrusted Control Sphere,A03:2025,,https://cwe.mitre.org/data/definitions/829.html,https://owasp.org/Top10/
+CWE-1104,Use of Unmaintained Third Party Components,A03:2025,,https://cwe.mitre.org/data/definitions/1104.html,https://owasp.org/Top10/

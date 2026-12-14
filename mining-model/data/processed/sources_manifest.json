@@ -1,0 +1,60 @@
+{
+  "generated_at_utc": "2026-12-14T23:35:17.470841+00:00",
+  "total_records": 1093,
+  "vulnerable_records": 497,
+  "non_vulnerable_records": 596,
+  "unique_origin_units": 946,
+  "unique_code_families": 559,
+  "deduplication": {
+    "initial_rows": 1200,
+    "after_exact_dedup": 1200,
+    "after_near_dedup": 1093,
+    "exact_duplicates_removed": 0,
+    "near_duplicates_removed": 107,
+    "near_dup_jaccard_threshold": 0.8,
+    "family_clustering_jaccard_threshold": 0.55
+  },
+  "splits": {
+    "train": 758,
+    "test": 170,
+    "val": 165
+  },
+  "sources": [
+    {
+      "name": "OWASP BenchmarkJava v1.2",
+      "source_type": "public_benchmark",
+      "url": "https://github.com/OWASP-Benchmark/BenchmarkJava",
+      "commit_sha": "10dfcc54ad02dcfcb358b0ba4a0fef8c919a6d17",
+      "license": "GPL-2.0",
+      "raw_extracted": 319,
+      "final_kept": 251
+    },
+    {
+      "name": "OWASP BenchmarkPython v0.1",
+      "source_type": "public_benchmark",
+      "url": "https://github.com/OWASP-Benchmark/BenchmarkPython",
+      "commit_sha": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+      "license": "GPL-3.0",
+      "raw_extracted": 320,
+      "final_kept": 281
+    },
+    {
+      "name": "erev0s/VAmPI",
+      "source_type": "public_api_repo",
+      "url": "https://github.com/erev0s/VAmPI",
+      "commit_sha": "f16052dce83f05847133ec98f01c5193a41de7d8",
+      "license": "MIT",
+      "raw_extracted": 11,
+      "final_kept": 11
+    },
+    {
+      "name": "VulnMiner Controlled Microservice Cases",
+      "source_type": "controlled_case",
+      "url": "local://src/vulnminer/data/controlled_cases.py",
+      "commit_sha": "local-curated",
+      "license": "Academic-ESPE",
+      "raw_extracted": 550,
+      "final_kept": 550
+    }
+  ]
+}

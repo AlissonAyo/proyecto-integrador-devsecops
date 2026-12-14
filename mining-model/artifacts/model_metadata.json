@@ -1,0 +1,76 @@
+{
+  "generated_at_utc": "2026-12-14T23:36:25.868993+00:00",
+  "random_state": 42,
+  "selected_model_name": "logreg_balanced_C5.0",
+  "selected_algorithm": "LogisticRegression (OvR)",
+  "hyperparams": {
+    "C": 5.0,
+    "class_weight": "balanced",
+    "max_iter": 2000
+  },
+  "uses_class_weight": true,
+  "selection_criterion": "f1_macro_opt sobre predicciones out-of-fold (5 folds agrupados por familia, train+val; desempate f1_micro_opt, -hamming_loss_opt)",
+  "threshold_criterion": "F0.5 por clase sobre predicciones out-of-fold (prioriza precisión: un falso positivo bloquea un merge legítimo)",
+  "final_fit": "configuración seleccionada reentrenada sobre train con el pipeline de Modify",
+  "dataset_version": "v2 (Java + Python + TypeScript + configuración)",
+  "classes": [
+    "A01:2025",
+    "A02:2025",
+    "A03:2025",
+    "A04:2025",
+    "A05:2025",
+    "A07:2025",
+    "A08:2025",
+    "API1:2023",
+    "API2:2023",
+    "API4:2023",
+    "API7:2023",
+    "API8:2023"
+  ],
+  "thresholds": {
+    "A01:2025": 0.8,
+    "A02:2025": 0.8,
+    "A03:2025": 0.8,
+    "A04:2025": 0.5,
+    "A05:2025": 0.7,
+    "A07:2025": 0.8,
+    "A08:2025": 0.5,
+    "API1:2023": 0.7,
+    "API2:2023": 0.8,
+    "API4:2023": 0.85,
+    "API7:2023": 0.55,
+    "API8:2023": 0.9
+  },
+  "cv_oof_metrics_default_05": {
+    "precision_macro": 0.5239,
+    "recall_macro": 0.7049,
+    "f1_macro": 0.594,
+    "precision_micro": 0.5292,
+    "recall_micro": 0.739,
+    "f1_micro": 0.6168,
+    "hamming_loss": 0.0416
+  },
+  "cv_oof_metrics_optimized_thresholds": {
+    "precision_macro": 0.673,
+    "recall_macro": 0.5808,
+    "f1_macro": 0.6085,
+    "precision_micro": 0.6795,
+    "recall_micro": 0.5996,
+    "f1_micro": 0.637,
+    "hamming_loss": 0.031
+  },
+  "val_metrics_optimized_thresholds": {
+    "precision_macro": 0.7903,
+    "recall_macro": 0.6355,
+    "f1_macro": 0.6485,
+    "precision_micro": 0.7125,
+    "recall_micro": 0.6129,
+    "f1_micro": 0.659,
+    "hamming_loss": 0.0298
+  },
+  "artifacts": {
+    "model": "artifacts/model.joblib",
+    "feature_pipeline": "artifacts/feature_pipeline.joblib",
+    "label_binarizer": "artifacts/label_binarizer.joblib"
+  }
+}

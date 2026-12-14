@@ -1,0 +1,8 @@
+*.sh text eol=lf
+*.sql text eol=lf
+
+# Artefactos del modelo: sin conversion de fin de linea para que coincidan con SHA256SUMS
+mining-model/artifacts/** -text
+*.joblib binary
+*.npz binary
+*.npy binary

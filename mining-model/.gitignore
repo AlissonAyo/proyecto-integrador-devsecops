@@ -1,0 +1,25 @@
+# Entorno virtual Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Repositorios externos clonados en bruto (se mantiene la trazabilidad en sources_manifest.json)
+data/raw/repos/
+
+# Reportes temporales generados en pruebas manuales
+reportes/
+
+# Sistema operativo e IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

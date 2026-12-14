@@ -1,0 +1,48 @@
+name: Notificación Telegram
+
+# Se ejecuta DESPUÉS del pipeline del PR y en el contexto de la rama principal (workflow_run):
+# es el único workflow con acceso a los secrets del bot y NUNCA ejecuta código del Pull Request,
+# así un PR malicioso no puede leer TELEGRAM_BOT_TOKEN (sección 4.5.2).
+# El resultado de este workflow no forma parte del check obligatorio: si el envío falla,
+# el error se registra y el bloqueo del merge no cambia (escenario E12).
+
+on:
+  workflow_run:
+    workflows: ["DevSecOps PR"]
+    types: [completed]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  notificar:
+    name: Notificar vulnerabilidades por Telegram
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Código confiable: el script de la rama principal, no el del PR
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+
+      # Datos (no código) producidos por la ejecución del PR; si la validación de ramas falló no existe
+      - name: Descargar reporte del análisis
+        id: reporte
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: reporte-seguridad
+          path: entrada
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      - name: Enviar notificación
+        if: steps.reporte.outcome == 'success'
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python .github/scripts/notificar_telegram.py entrada

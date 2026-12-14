@@ -1,0 +1,55 @@
+record_id,language,source_name,source_file,vulnerability_type,error_type,owasp_category,true_labels,predicted_labels,probability,threshold
+VM-0133,java,OWASP BenchmarkJava v1.2,BenchmarkJava/BenchmarkTest02710.java,cwe_614_positive,false_negative,A02:2025,A02:2025,,0.007866,0.8
+VM-0134,java,OWASP BenchmarkJava v1.2,BenchmarkJava/BenchmarkTest00903.java,cwe_614_positive,false_negative,A02:2025,A02:2025,,0.007225,0.8
+VM-0135,java,OWASP BenchmarkJava v1.2,BenchmarkJava/BenchmarkTest02142.java,cwe_614_positive,false_negative,A02:2025,A02:2025,,0.005626,0.8
+VM-0136,java,OWASP BenchmarkJava v1.2,BenchmarkJava/BenchmarkTest01134.java,cwe_614_positive,false_negative,A02:2025,A02:2025,,0.004788,0.8
+VM-0137,java,OWASP BenchmarkJava v1.2,BenchmarkJava/BenchmarkTest02339.java,cwe_614_positive,false_negative,A02:2025,A02:2025,,0.004242,0.8
+VM-0138,java,OWASP BenchmarkJava v1.2,BenchmarkJava/BenchmarkTest01281.java,cwe_614_positive,false_negative,A02:2025,A02:2025,,0.007619,0.8
+VM-0139,java,OWASP BenchmarkJava v1.2,BenchmarkJava/BenchmarkTest01185.java,cwe_614_positive,false_negative,A02:2025,A02:2025,,0.005823,0.8
+VM-0140,java,OWASP BenchmarkJava v1.2,BenchmarkJava/BenchmarkTest00566.java,cwe_614_positive,false_negative,A02:2025,A02:2025,,0.005466,0.8
+VM-0141,java,OWASP BenchmarkJava v1.2,BenchmarkJava/BenchmarkTest00087.java,cwe_614_positive,false_negative,A02:2025,A02:2025,,0.005484,0.8
+VM-0142,java,OWASP BenchmarkJava v1.2,BenchmarkJava/BenchmarkTest00300.java,cwe_614_positive,false_negative,A02:2025,A02:2025,,0.006908,0.8
+VM-0143,java,OWASP BenchmarkJava v1.2,BenchmarkJava/BenchmarkTest01061.java,cwe_614_positive,false_negative,A02:2025,A02:2025,,0.006671,0.8
+VM-0181,java,OWASP BenchmarkJava v1.2,BenchmarkJava/BenchmarkTest02008.java,cwe_330_negative_trap,false_positive,A04:2025,,A04:2025,1.0,0.5
+VM-0366,python,OWASP BenchmarkPython v0.1,BenchmarkPython/BenchmarkTest01193.py,cwe_90_positive,false_negative,A05:2025,A05:2025,,0.372047,0.7
+VM-0367,python,OWASP BenchmarkPython v0.1,BenchmarkPython/BenchmarkTest00824.py,cwe_90_positive,false_negative,A05:2025,A05:2025,,0.21472,0.7
+VM-0368,python,OWASP BenchmarkPython v0.1,BenchmarkPython/BenchmarkTest00427.py,cwe_90_positive,false_negative,A05:2025,A05:2025,,0.372632,0.7
+VM-0369,python,OWASP BenchmarkPython v0.1,BenchmarkPython/BenchmarkTest01200.py,cwe_90_positive,false_negative,A05:2025,A05:2025,,0.426466,0.7
+VM-0370,python,OWASP BenchmarkPython v0.1,BenchmarkPython/BenchmarkTest00604.py,cwe_90_positive,false_negative,A05:2025,A05:2025,,0.696905,0.7
+VM-0372,python,OWASP BenchmarkPython v0.1,BenchmarkPython/BenchmarkTest00506.py,cwe_90_positive,false_negative,A05:2025,A05:2025,,0.467673,0.7
+VM-0387,python,OWASP BenchmarkPython v0.1,BenchmarkPython/BenchmarkTest00921.py,cwe_22_negative_trap,false_positive,A01:2025,,A01:2025,0.846294,0.8
+VM-0546,python,VulnMiner Controlled Microservice Cases,ehr/endpoints.py,bola_async_mongo,false_negative,A01:2025,A01:2025|API1:2023,API1:2023,0.631967,0.8
+VM-0553,python,VulnMiner Controlled Microservice Cases,legal/agreements.py,bola_graphql_resolver,false_negative,A01:2025,A01:2025|API1:2023,,0.337131,0.8
+VM-0553,python,VulnMiner Controlled Microservice Cases,legal/agreements.py,bola_graphql_resolver,false_negative,API1:2023,A01:2025|API1:2023,,0.433913,0.7
+VM-0579,python,VulnMiner Controlled Microservice Cases,auth/otp_verify.py,client_supplied_auth_flag,false_negative,A07:2025,A07:2025|API2:2023,,0.477023,0.8
+VM-0579,python,VulnMiner Controlled Microservice Cases,auth/otp_verify.py,client_supplied_auth_flag,false_negative,API2:2023,A07:2025|API2:2023,,0.477023,0.8
+VM-0580,python,VulnMiner Controlled Microservice Cases,ops/support_auth.py,missing_auth_impersonation,false_negative,A07:2025,A07:2025|API2:2023,,0.291919,0.8
+VM-0580,python,VulnMiner Controlled Microservice Cases,ops/support_auth.py,missing_auth_impersonation,false_negative,API2:2023,A07:2025|API2:2023,,0.291919,0.8
+VM-0582,java,VulnMiner Controlled Microservice Cases,JwtClaimsExtractor.java,java_jwt_decode_unverified,false_negative,A07:2025,A07:2025|API2:2023,,0.478754,0.8
+VM-0582,java,VulnMiner Controlled Microservice Cases,JwtClaimsExtractor.java,java_jwt_decode_unverified,false_negative,API2:2023,A07:2025|API2:2023,,0.478754,0.8
+VM-0617,java,VulnMiner Controlled Microservice Cases,PublicImageFetcher.java,control_java_inet_check,false_positive,A01:2025,,A01:2025|API7:2023,0.911131,0.8
+VM-0617,java,VulnMiner Controlled Microservice Cases,PublicImageFetcher.java,control_java_inet_check,false_positive,API7:2023,,A01:2025|API7:2023,0.835806,0.55
+VM-0673,config,VulnMiner Controlled Microservice Cases,orders-api/application-hardened.properties,control_hidden_errors_and_docs,false_positive,A02:2025,,A02:2025|API8:2023,0.919521,0.8
+VM-0673,config,VulnMiner Controlled Microservice Cases,orders-api/application-hardened.properties,control_hidden_errors_and_docs,false_positive,API8:2023,,A02:2025|API8:2023,0.944043,0.9
+VM-0676,config,VulnMiner Controlled Microservice Cases,analytics-service/Dockerfile,dockerfile_world_writable,false_positive,A03:2025,A02:2025,A02:2025|A03:2025,0.999077,0.8
+VM-0691,config,VulnMiner Controlled Microservice Cases,fleet/docker-compose.yml,compose_mutable_latest_tags,false_positive,A02:2025,A03:2025,A02:2025|A03:2025,0.971475,0.8
+VM-0696,config,VulnMiner Controlled Microservice Cases,.github/workflows/release.yml,ci_unpinned_thirdparty_actions,false_negative,A03:2025,A03:2025,,0.691852,0.8
+VM-0698,java,VulnMiner Controlled Microservice Cases,MavenSettingsWriter.java,disable_ssl_artifact_fetch,false_negative,A03:2025,A03:2025,,0.403068,0.8
+VM-0701,config,VulnMiner Controlled Microservice Cases,identity/docker-compose.yml,compose_inline_credentials,false_negative,A04:2025,A04:2025,,0.000493,0.5
+VM-0708,config,VulnMiner Controlled Microservice Cases,order-service/requirements-lock.txt,control_pinned_requirements,false_positive,A03:2025,,A03:2025,0.851964,0.8
+VM-0728,typescript,VulnMiner Controlled Microservice Cases,lms-platform/src/submissions/router.ts,bola_koa_mongoose_findbyid,false_negative,A01:2025,A01:2025|API1:2023,,0.50214,0.8
+VM-0728,typescript,VulnMiner Controlled Microservice Cases,lms-platform/src/submissions/router.ts,bola_koa_mongoose_findbyid,false_negative,API1:2023,A01:2025|API1:2023,,0.55559,0.7
+VM-0735,typescript,VulnMiner Controlled Microservice Cases,lms-platform/src/submissions/read.ts,control_mongoose_filter_by_learner,false_positive,API1:2023,,API1:2023,0.746624,0.7
+VM-0748,typescript,VulnMiner Controlled Microservice Cases,clinic-portal/src/plugins/identity.ts,identity_from_client_header,false_negative,A07:2025,A07:2025|API2:2023,,0.055302,0.8
+VM-0748,typescript,VulnMiner Controlled Microservice Cases,clinic-portal/src/plugins/identity.ts,identity_from_client_header,false_negative,API2:2023,A07:2025|API2:2023,,0.055302,0.8
+VM-0776,typescript,VulnMiner Controlled Microservice Cases,pricing-engine/src/rules/rules.controller.ts,code_injection_new_function,false_negative,A05:2025,A05:2025,,0.496384,0.7
+VM-0802,typescript,VulnMiner Controlled Microservice Cases,box-office/src/routes/ticket-batch.ts,koa_loop_over_user_quantity,false_negative,API4:2023,API4:2023,,0.159108,0.85
+VM-0820,typescript,VulnMiner Controlled Microservice Cases,core-banking/src/main.ts,nest_cors_wildcard_credentials,false_negative,API8:2023,A02:2025|API8:2023,A02:2025,0.88067,0.9
+VM-1021,python,VulnMiner Controlled Microservice Cases,logistics_api/clients/carrier.py,baseline_httpx_injected_client,false_positive,API7:2023,,API7:2023,0.823362,0.55
+VM-1045,python,VulnMiner Controlled Microservice Cases,retail/stock_snapshot.py,control_psycopg_named_params,false_positive,A05:2025,,A05:2025,0.997441,0.7
+VM-1047,python,VulnMiner Controlled Microservice Cases,media/thumbnails.py,os_command_subprocess_shell,false_positive,A01:2025,A05:2025,A01:2025|API1:2023,0.990596,0.8
+VM-1047,python,VulnMiner Controlled Microservice Cases,media/thumbnails.py,os_command_subprocess_shell,false_negative,A05:2025,A05:2025,A01:2025|API1:2023,0.622942,0.7
+VM-1047,python,VulnMiner Controlled Microservice Cases,media/thumbnails.py,os_command_subprocess_shell,false_positive,API1:2023,A05:2025,A01:2025|API1:2023,0.99662,0.7
+VM-1049,python,VulnMiner Controlled Microservice Cases,noc/traceroute.py,os_command_os_system_concat,false_negative,A05:2025,A05:2025,,0.225459,0.7
+VM-1082,typescript,VulnMiner Controlled Microservice Cases,retail-api/src/handlers/coupons.ts,sql_knex_where_raw_template,false_negative,A05:2025,A05:2025,,0.22875,0.7
+VM-1093,typescript,VulnMiner Controlled Microservice Cases,bi-service/src/routes/kpi.ts,code_vm_run_in_new_context,false_negative,A05:2025,A05:2025,,0.514589,0.7

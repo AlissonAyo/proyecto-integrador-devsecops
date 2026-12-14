@@ -1,0 +1,35 @@
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+/usuarios-demo.txt
+/credentials/
+client_secret_*.json
+*.pem
+
+# Enunciado del proyecto (no forma parte del código)
+/proyecto_integrador_segundo_parcial*.pdf
+
+# Dependencias y compilados
+node_modules/
+dist/
+target/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.tsbuildinfo
+
+# Salidas locales del pipeline
+reportes/
+pr.diff
+cambios.diff
+archivos-modificados.txt
+_herramienta/
+
+# Sistema operativo / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

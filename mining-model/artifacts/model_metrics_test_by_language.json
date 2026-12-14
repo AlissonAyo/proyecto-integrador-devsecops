@@ -1,0 +1,66 @@
+{
+  "config": {
+    "muestras": 15,
+    "vulnerables": 8,
+    "no_vulnerables": 7,
+    "metricas": {
+      "precision_macro": 0.1556,
+      "recall_macro": 0.2292,
+      "f1_macro": 0.1847,
+      "precision_micro": 0.6154,
+      "recall_micro": 0.8,
+      "f1_micro": 0.6957,
+      "hamming_loss": 0.0389
+    },
+    "tasa_falsos_positivos_muestras_negativas": 0.2857,
+    "deteccion_muestras_vulnerables": 0.75
+  },
+  "java": {
+    "muestras": 62,
+    "vulnerables": 31,
+    "no_vulnerables": 31,
+    "metricas": {
+      "precision_macro": 0.4454,
+      "recall_macro": 0.5,
+      "f1_macro": 0.4683,
+      "precision_micro": 0.875,
+      "recall_micro": 0.6,
+      "f1_micro": 0.7119,
+      "hamming_loss": 0.0228
+    },
+    "tasa_falsos_positivos_muestras_negativas": 0.0645,
+    "deteccion_muestras_vulnerables": 0.5806
+  },
+  "python": {
+    "muestras": 70,
+    "vulnerables": 37,
+    "no_vulnerables": 33,
+    "metricas": {
+      "precision_macro": 0.567,
+      "recall_macro": 0.5817,
+      "f1_macro": 0.5646,
+      "precision_micro": 0.8529,
+      "recall_micro": 0.6591,
+      "f1_micro": 0.7436,
+      "hamming_loss": 0.0238
+    },
+    "tasa_falsos_positivos_muestras_negativas": 0.0909,
+    "deteccion_muestras_vulnerables": 0.7297
+  },
+  "typescript": {
+    "muestras": 23,
+    "vulnerables": 8,
+    "no_vulnerables": 15,
+    "metricas": {
+      "precision_macro": 0.25,
+      "recall_macro": 0.2083,
+      "f1_macro": 0.2222,
+      "precision_micro": 0.75,
+      "recall_micro": 0.25,
+      "f1_micro": 0.375,
+      "hamming_loss": 0.0362
+    },
+    "tasa_falsos_positivos_muestras_negativas": 0.0667,
+    "deteccion_muestras_vulnerables": 0.25
+  }
+}

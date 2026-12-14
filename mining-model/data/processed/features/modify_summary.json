@@ -1,0 +1,82 @@
+{
+  "generated_at_utc": "2026-12-14T23:35:20.731302+00:00",
+  "cleaning": {
+    "train": {
+      "initial_rows": 758,
+      "final_rows": 758,
+      "empty_code_removed": 0,
+      "duplicate_hashes_removed": 0,
+      "invalid_label_rows_removed": 0
+    },
+    "val": {
+      "initial_rows": 165,
+      "final_rows": 165,
+      "empty_code_removed": 0,
+      "duplicate_hashes_removed": 0,
+      "invalid_label_rows_removed": 0
+    },
+    "test": {
+      "initial_rows": 170,
+      "final_rows": 170,
+      "empty_code_removed": 0,
+      "duplicate_hashes_removed": 0,
+      "invalid_label_rows_removed": 0
+    }
+  },
+  "matrix_shapes": {
+    "X_train": [
+      758,
+      3026
+    ],
+    "X_val": [
+      165,
+      3026
+    ],
+    "X_test": [
+      170,
+      3026
+    ],
+    "y_train": [
+      758,
+      12
+    ],
+    "y_val": [
+      165,
+      12
+    ],
+    "y_test": [
+      170,
+      12
+    ]
+  },
+  "feature_breakdown": {
+    "total_features": 3026,
+    "tfidf_features": 3000,
+    "tfidf_unigrams": 1051,
+    "tfidf_bigrams": 1949,
+    "static_features": 26,
+    "train_matrix_nnz": 117699,
+    "train_matrix_density": 0.05131,
+    "train_matrix_sparsity": 0.94869
+  },
+  "multilabel_classes": [
+    "A01:2025",
+    "A02:2025",
+    "A03:2025",
+    "A04:2025",
+    "A05:2025",
+    "A07:2025",
+    "A08:2025",
+    "API1:2023",
+    "API2:2023",
+    "API4:2023",
+    "API7:2023",
+    "API8:2023"
+  ],
+  "class_weight_decision": {
+    "use_class_weight_balanced": true,
+    "min_neg_to_pos_ratio": 5.16,
+    "max_neg_to_pos_ratio": 46.38,
+    "justification": "En One-vs-Rest sobre train.csv (498 muestras), la razón negativos/positivos varía desde 4.35:1 (A05:2025) hasta 40.50:1 (API7:2023). Sin ponderación, la función de pérdida favorecería predecir 0 en las categorías minoritarias elevando falsos negativos."
+  }
+}
