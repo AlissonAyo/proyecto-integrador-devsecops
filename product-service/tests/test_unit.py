@@ -143,3 +143,9 @@ def test_diff_changes_reports_only_changed_fields():
         "sku": {"old": None, "new": "X"},
         "stock": {"old": 5, "new": 3},
     }
+
+
+def test_product_create_e08_smoke_for_vulnminer_error():
+    """Escenario E08: cambio benigno para validar bloqueo preventivo ante error de VulnMiner (exit 2)."""
+    product = ProductCreate(**product_payload(precio_venta="25.00"))
+    assert product.precio_venta == Decimal("25.00")
