@@ -35,7 +35,8 @@ flowchart LR
 | Modelo de minería de datos | `mining-model/` | VulnMiner v2 (Java, Python, TypeScript, configuración) |
 | Pipeline de PR | `.github/workflows/devsecops-pr.yml` | Validación de ramas, modelo, pruebas, validación final y check obligatorio |
 | Controles por servicio | `.github/workflows/controles-servicios.yml` | Compilación, unitarias, integración, funcionales, API y autenticación |
-| Notificación | `.github/workflows/notificar-telegram.yml` + `.github/scripts/notificar_telegram.py` | Alerta por Telegram aislada del código del PR |
+| Notificación | `.github/workflows/notificar-telegram.yml` + `.github/scripts/notificar_telegram.py` | Telegram notifica toda la actividad (aprobado/bloqueado con motivo, vulnerabilidades, post-merge, releases, pushes, PR y etiquetas), aislado del código de ramas y PR |
+| Registro de eventos | `.github/workflows/eventos-repo.yml` | Registra pushes a `feature/*`, PR y etiquetas como datos (sin secrets) para la notificación |
 | Post-merge | `.github/workflows/integracion-post-merge.yml` | Etapas 4-6: controles sobre el código integrado y versión estable |
 | Protección de ramas | `.github/rulesets/ramas-protegidas.json`, `.github/CODEOWNERS` | Ruleset de dev/test/main y responsables del pipeline/modelo |
 
