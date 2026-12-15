@@ -3,6 +3,7 @@ package ec.edu.espe.order.service;
 import ec.edu.espe.order.entity.OrderItem;
 import org.junit.jupiter.api.Test;
 
+import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
@@ -23,6 +24,17 @@ class OrderSummaryCalculatorTests {
         List<OrderItem> items = List.of(item(UUID.randomUUID(), 2), item(UUID.randomUUID(), 3));
 
         assertThat(OrderSummaryCalculator.totalUnits(items)).isEqualTo(5);
+    }
+
+    @Test
+    void sumaElMontoDeLosSubtotales() {
+        OrderItem primero = item(UUID.randomUUID(), 1);
+        primero.setSubtotal(new BigDecimal("10.50"));
+        OrderItem segundo = item(UUID.randomUUID(), 2);
+        segundo.setSubtotal(new BigDecimal("4.25"));
+
+        assertThat(OrderSummaryCalculator.totalAmount(List.of(primero, segundo))).isEqualByComparingTo("14.75");
+        assertThat(OrderSummaryCalculator.totalAmount(null)).isEqualByComparingTo("0");
     }
 
     @Test
