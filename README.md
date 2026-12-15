@@ -35,10 +35,9 @@ flowchart LR
 | Modelo de minería de datos | `mining-model/` | VulnMiner v2 (Java, Python, TypeScript, configuración) |
 | Pipeline de PR | `.github/workflows/devsecops-pr.yml` | Validación de ramas, modelo, pruebas, validación final y check obligatorio |
 | Controles por servicio | `.github/workflows/controles-servicios.yml` | Compilación, unitarias, integración, funcionales, API y autenticación |
-| Notificación | `.github/workflows/notificar-telegram.yml` + `.github/scripts/notificar_telegram.py` | Telegram notifica toda la actividad (aprobado/bloqueado con motivo, vulnerabilidades, post-merge, releases, pushes, PR y etiquetas), aislado del código de ramas y PR |
-| Registro de eventos | `.github/workflows/eventos-repo.yml` | Registra pushes a `feature/*`, PR y etiquetas como datos (sin secrets) para la notificación |
+| Notificación | `.github/workflows/notificar-telegram.yml` + `.github/scripts/notificar_telegram.py` | Un mensaje por resultado de cada PR: aprobado, vulnerabilidades, ramas no permitidas, error del modelo o pruebas fallidas; aislado del código del PR |
 | Post-merge | `.github/workflows/integracion-post-merge.yml` | Etapas 4-6: controles sobre el código integrado y versión estable |
-| Protección de ramas | `.github/rulesets/ramas-protegidas.json`, `.github/CODEOWNERS` | Ruleset de dev/test/main y responsables del pipeline/modelo |
+| Protección de ramas | `.github/rulesets/rama-{dev,test,main}.json`, `.github/CODEOWNERS` | Un ruleset por rama y responsables del pipeline/modelo |
 
 ---
 
@@ -80,9 +79,10 @@ Cada integrante crea su rama desde `dev`: `git checkout dev && git pull && git c
 | Generación de reportes | ✓ | ✓ | ✓ | Artefacto `reporte-seguridad` (JSON + HTML) y resumen de la ejecución |
 | Notificación de vulnerabilidades | ✓ | ✓ | ✓ | `Notificación Telegram` |
 
-El ruleset exige **un único check**: `Resultado del control DevSecOps`, que solo es exitoso si todos los
-controles obligatorios de la etapa terminaron en `success` (un control omitido o que no pudo ejecutarse
-bloquea el merge de forma preventiva).
+Cada rama tiene su ruleset y exige **un único check propio de su etapa**: `Resultado del control DevSecOps (dev)`,
+`(test)` o `(main)`. Solo es exitoso si todos los controles obligatorios de la etapa terminaron en `success` (un
+control omitido o que no pudo ejecutarse bloquea el merge de forma preventiva). El nombre por etapa evita que el
+resultado de una promoción habilite otra sobre el mismo commit (ver [`docs/INCIDENTE-CHECK-COMPARTIDO.md`](docs/INCIDENTE-CHECK-COMPARTIDO.md)).
 
 ---
 
@@ -144,10 +144,12 @@ los PR nunca tienen acceso a ellos. El bot solo necesita enviar mensajes al grup
 
 ### 5.3 Protección de ramas (ruleset)
 ```bash
-gh api -X POST repos/<owner>/<repo>/rulesets --input .github/rulesets/ramas-protegidas.json
+for rama in dev test main; do
+  gh api -X POST repos/<owner>/<repo>/rulesets --input .github/rulesets/rama-$rama.json
+done
 ```
-Bloquea borrado y force-push, exige Pull Request, revisión de CODEOWNERS para `.github/` y `mining-model/`,
-y el check `Resultado del control DevSecOps` con la rama actualizada. Sin actores con bypass.
+Cada ruleset bloquea borrado y force-push, exige Pull Request, revisión de CODEOWNERS para `.github/` y
+`mining-model/`, y el check `Resultado del control DevSecOps (<rama>)` con la rama actualizada. Sin bypass.
 
 ### 5.4 Etiquetas de simulación (escenarios E08 y E12)
 ```bash
