@@ -143,3 +143,9 @@ def test_diff_changes_reports_only_changed_fields():
         "sku": {"old": None, "new": "X"},
         "stock": {"old": 5, "new": 3},
     }
+
+
+def test_product_create_e09_intentional_failure():
+    """Escenario E09: prueba unitaria con fallo intencional para validar bloqueo de merge."""
+    product = ProductCreate(**product_payload(precio_venta="10.50"))
+    assert product.precio_venta == Decimal("99.99")
