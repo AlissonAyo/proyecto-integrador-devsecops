@@ -143,3 +143,9 @@ def test_diff_changes_reports_only_changed_fields():
         "sku": {"old": None, "new": "X"},
         "stock": {"old": 5, "new": 3},
     }
+
+
+def test_product_create_e04_direct_main_validation():
+    """Escenario E04: cambio de prueba para validar rechazo de integración feature/* -> main."""
+    product = ProductCreate(**product_payload(precio_venta="15.00"))
+    assert product.precio_venta == Decimal("15.00")
