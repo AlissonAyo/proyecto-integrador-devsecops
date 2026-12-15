@@ -1,10 +1,13 @@
 name: Notificación Telegram
 
-# Se ejecuta DESPUÉS del pipeline del PR y en el contexto de la rama principal (workflow_run):
-# es el único workflow con acceso a los secrets del bot y NUNCA ejecuta código del Pull Request,
-# así un PR malicioso no puede leer TELEGRAM_BOT_TOKEN (sección 4.5.2).
-# El resultado de este workflow no forma parte del check obligatorio: si el envío falla,
-# el error se registra y el bloqueo del merge no cambia (escenario E12).
+# Una notificación por cada resultado del pipeline de un Pull Request (un mensaje por escenario):
+#   aprobado (E01, E06, E07, E10) · vulnerabilidades (E02) · flujo de ramas no permitido (E03-E05)
+#   error del modelo (E08) · pruebas fallidas (E09). E12: el envío falla y solo queda la advertencia.
+#
+# Seguridad (sección 4.5.2): workflow_run se ejecuta con el código de la rama principal y es el único
+# workflow con acceso a TELEGRAM_BOT_TOKEN; nunca ejecuta código del PR. Los artefactos descargados son
+# datos no confiables. Si el envío falla se registra una advertencia y el bloqueo del merge no cambia:
+# este workflow no forma parte del check obligatorio.
 
 on:
   workflow_run:
@@ -17,20 +20,24 @@ permissions:
 
 jobs:
   notificar:
-    name: Notificar vulnerabilidades por Telegram
-    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'failure'
+    name: Notificar por Telegram
+    # Ejecuciones canceladas = reemplazadas por un commit más reciente (concurrency); no se notifican
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      (github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure')
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      RUN_ID: ${{ github.event.workflow_run.id }}
     steps:
-      # Código confiable: el script de la rama principal, no el del PR
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
           sparse-checkout: .github/scripts
 
-      # Datos (no código) producidos por la ejecución del PR; si la validación de ramas falló no existe
       - name: Descargar reporte del análisis
-        id: reporte
         continue-on-error: true
         uses: actions/download-artifact@v4
         with:
@@ -39,10 +46,23 @@ jobs:
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ github.token }}
 
+      - name: Consultar resultado de los jobs
+        continue-on-error: true
+        run: |
+          mkdir -p entrada
+          gh api "repos/$REPO/actions/runs/$RUN_ID/jobs" --paginate \
+            --jq '.jobs[] | {nombre: .name, resultado: .conclusion}' > entrada/jobs.jsonl
+
       - name: Enviar notificación
-        if: steps.reporte.outcome == 'success'
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          RAMA: ${{ github.event.workflow_run.head_branch }}
+          COMMIT: ${{ github.event.workflow_run.head_sha }}
+          ACTOR: ${{ github.event.workflow_run.actor.login }}
+          URL_EJECUCION: ${{ github.event.workflow_run.html_url }}
+          PR_NUMERO: ${{ github.event.workflow_run.pull_requests[0].number }}
+          PR_DESTINO: ${{ github.event.workflow_run.pull_requests[0].base.ref }}
         run: python .github/scripts/notificar_telegram.py entrada
