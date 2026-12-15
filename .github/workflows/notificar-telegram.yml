@@ -1,18 +1,17 @@
 name: Notificación Telegram
 
-# Notifica al grupo de Telegram TODA la actividad del pipeline:
-#   - DevSecOps PR          -> aprobado / bloqueado (ramas inválidas, vulnerabilidades, error del modelo, pruebas)
-#   - Integración post-merge -> resultado en dev/test/main y versión estable publicada
-#   - Eventos del repositorio -> pushes a feature/*, PR abiertos/cerrados/mergeados y etiquetas
+# Una notificación por cada resultado del pipeline de un Pull Request (un mensaje por escenario):
+#   aprobado (E01, E06, E07, E10) · vulnerabilidades (E02) · flujo de ramas no permitido (E03-E05)
+#   error del modelo (E08) · pruebas fallidas (E09). E12: el envío falla y solo queda la advertencia.
 #
 # Seguridad (sección 4.5.2): workflow_run se ejecuta con el código de la rama principal y es el único
-# workflow con acceso a TELEGRAM_BOT_TOKEN; nunca ejecuta código de una rama o de un PR. Los artefactos
-# descargados son datos no confiables. Si el envío falla se registra una advertencia y el bloqueo del
-# merge no cambia (escenario E12): este workflow no forma parte del check obligatorio.
+# workflow con acceso a TELEGRAM_BOT_TOKEN; nunca ejecuta código del PR. Los artefactos descargados son
+# datos no confiables. Si el envío falla se registra una advertencia y el bloqueo del merge no cambia:
+# este workflow no forma parte del check obligatorio.
 
 on:
   workflow_run:
-    workflows: ["DevSecOps PR", "Integración post-merge", "Eventos del repositorio"]
+    workflows: ["DevSecOps PR"]
     types: [completed]
 
 permissions:
@@ -23,7 +22,9 @@ jobs:
   notificar:
     name: Notificar por Telegram
     # Ejecuciones canceladas = reemplazadas por un commit más reciente (concurrency); no se notifican
-    if: github.event.workflow_run.conclusion != 'cancelled' && github.event.workflow_run.conclusion != 'skipped'
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      (github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
@@ -36,32 +37,27 @@ jobs:
           persist-credentials: false
           sparse-checkout: .github/scripts
 
-      - name: Descargar datos de la ejecución
+      - name: Descargar reporte del análisis
         continue-on-error: true
         uses: actions/download-artifact@v4
         with:
+          name: reporte-seguridad
           path: entrada
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ github.token }}
 
-      - name: Consultar jobs y versión publicada
+      - name: Consultar resultado de los jobs
         continue-on-error: true
-        env:
-          RAMA: ${{ github.event.workflow_run.head_branch }}
         run: |
           mkdir -p entrada
           gh api "repos/$REPO/actions/runs/$RUN_ID/jobs" --paginate \
             --jq '.jobs[] | {nombre: .name, resultado: .conclusion}' > entrada/jobs.jsonl
-          if [[ "$RAMA" == "main" ]]; then
-            gh api "repos/$REPO/releases/latest" --jq '.tag_name' > entrada/release.txt 2>/dev/null || true
-          fi
 
       - name: Enviar notificación
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          FLUJO: ${{ github.event.workflow_run.name }}
           CONCLUSION: ${{ github.event.workflow_run.conclusion }}
           RAMA: ${{ github.event.workflow_run.head_branch }}
           COMMIT: ${{ github.event.workflow_run.head_sha }}

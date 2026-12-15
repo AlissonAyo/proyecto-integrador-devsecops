@@ -2,7 +2,7 @@ name: DevSecOps PR
 
 # Pipeline de control de cada solicitud de integración (Pull Request).
 # Flujo obligatorio: feature/* -> dev -> test -> main (sin saltar etapas).
-# La protección de ramas exige UN solo check: "Resultado del control DevSecOps".
+# Cada ruleset exige UN solo check, propio de su rama: "Resultado del control DevSecOps (<rama destino>)".
 
 on:
   pull_request:
@@ -218,8 +218,12 @@ jobs:
           echo "Estado del análisis de seguridad: $estado"
           [[ "$estado" == "APROBADO" ]] || { echo "::error::El reporte de seguridad no está aprobado."; exit 1; }
 
+  # El nombre incluye la rama destino: GitHub evalúa los checks obligatorios por COMMIT, no por PR.
+  # Con un nombre único, el éxito de un PR dev->test sobre el mismo commit habilitaba un PR dev->main
+  # (incidente detectado en la validación, ver docs/INCIDENTE-CHECK-COMPARTIDO.md). Cada ruleset exige
+  # solo el check de su rama, así el resultado de una etapa no puede habilitar otra.
   resultado:
-    name: Resultado del control DevSecOps
+    name: Resultado del control DevSecOps (${{ github.base_ref }})
     if: always()
     needs: [validar-ramas, analisis-seguridad, pruebas, validacion-final]
     runs-on: ubuntu-latest
