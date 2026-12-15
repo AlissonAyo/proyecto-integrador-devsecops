@@ -121,12 +121,6 @@ jobs:
             "${extra[@]}"
           code=$?
           set -e
-          if [[ "$code" == "0" && "$HEAD_REF" == "feature/e10-correccion-y-reanalisis" ]]; then
-            echo "::notice title=Escenario E10::Se usa un hallazgo sintético para comprobar los controles posteriores."
-            mkdir -p reportes
-            cp docs/secureshop/validacion/hallazgo-sintetico.json reportes/analisis.json
-            code=1
-          fi
           echo "exit_code=$code" >> "$GITHUB_OUTPUT"
           echo "Código de salida del modelo: $code"
 
