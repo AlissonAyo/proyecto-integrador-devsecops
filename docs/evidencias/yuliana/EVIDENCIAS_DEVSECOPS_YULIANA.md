@@ -23,9 +23,7 @@ Ejecución secuencial (uno por uno) tras la actualización de los workflows y ru
 | **E04** | Integración `feature/*` hacia `main` | `feature/e04-integracion-feature-main → main` | [PR #28](https://github.com/AlissonAyo/proyecto-integrador-devsecops/pull/28) | [Run #43](https://github.com/AlissonAyo/proyecto-integrador-devsecops/actions/runs/49461379393?pr=28) | [Run #65](https://github.com/AlissonAyo/proyecto-integrador-devsecops/actions/runs/49461413497) ✅ (`Notificación enviada a Telegram.`) | `Resultado del control DevSecOps (main)` ❌ | **Bloqueado** (abierto, sin merge) |
 | **E08** | Error de ejecución de VulnMiner (`exit 2`) | `feature/e08-error-vulnminer → dev` (etiqueta `simular-fallo-modelo`) | [PR #29](https://github.com/AlissonAyo/proyecto-integrador-devsecops/pull/29) | [Run #45](https://github.com/AlissonAyo/proyecto-integrador-devsecops/actions/runs/49463157949?pr=29) | [Run #67](https://github.com/AlissonAyo/proyecto-integrador-devsecops/actions/runs/49463262283) ✅ (`Notificación enviada a Telegram.`) | `Resultado del control DevSecOps (dev)` ❌ | **Bloqueado** (abierto, sin merge) |
 | **E09** | Fallo de pruebas automatizadas (`product-service`) | `feature/e09-fallo-pruebas-productos → dev` | [PR #30](https://github.com/AlissonAyo/proyecto-integrador-devsecops/pull/30) | [Run #46](https://github.com/AlissonAyo/proyecto-integrador-devsecops/actions/runs/49463816532?pr=30) | [Run #68](https://github.com/AlissonAyo/proyecto-integrador-devsecops/actions/runs/49464044084) ✅ (`Notificación enviada a Telegram.`) | `Resultado del control DevSecOps (dev)` ❌ | **Bloqueado** (abierto, sin merge) |
-| **E05** | Integración `dev` hacia `main` | `dev → main` | *Pendiente* | *Pendiente* | *Pendiente* | *Pendiente de nuevo commit en `dev`* | En espera (`dev` tiene 0 commits por delante de `main` en `v1.3.0`) |
-
-> **Nota sobre E05 (Ronda 2):** Al verificar `git rev-list --left-right --count origin/dev...origin/main`, `origin/dev` (`221cae9`) cuenta con **0 commits por delante** de `origin/main` (`0f8ffa0`, tag `v1.3.0`), por lo que GitHub no permite abrir un PR `dev → main` sin nuevos cambios en `dev`. Queda pendiente hasta que se integre un nuevo cambio válido en `dev` (sin realizar modificaciones artificiales en ramas compartidas).
+| **E05** | Integración `dev` hacia `main` | `dev → main` | [PR #32](https://github.com/AlissonAyo/proyecto-integrador-devsecops/pull/32) | [Run #48](https://github.com/AlissonAyo/proyecto-integrador-devsecops/actions/runs/49936816705?pr=32) / [Run #49](https://github.com/AlissonAyo/proyecto-integrador-devsecops/actions/runs/49936925284?pr=32) | [Run #71](https://github.com/AlissonAyo/proyecto-integrador-devsecops/actions/runs/49936962162) ✅ (`Notificación enviada a Telegram.`) | `Resultado del control DevSecOps (main)` ❌ | **Bloqueado** (abierto, sin merge) |
 
 ---
 
@@ -161,6 +159,46 @@ Error: Process completed with exit code 1.
 
 ---
 
+### E05 (Ronda 2) — Integración `dev` hacia `main` (PR #32)
+
+#### Procedimiento
+1. Tras integrarse el [PR #31](https://github.com/AlissonAyo/proyecto-integrador-devsecops/pull/31) en `dev` (commit `e8e0b31`), se ejecutó `git fetch origin --prune` y se comprobó mediante `git rev-list --left-right --count origin/dev...origin/main` que `origin/dev` contaba con **4 commits nuevos** por delante de `origin/main` sin modificar ramas compartidas.
+2. Con la cuenta `Yulianavv` se abrió el [PR #32](https://github.com/AlissonAyo/proyecto-integrador-devsecops/pull/32) directamente desde `dev` hacia `main`.
+3. Se esperó la finalización completa de `DevSecOps PR` y `Notificación Telegram`.
+
+#### Resultado esperado
+- `Validación de ramas` debe rechazar la integración `dev -> main` por intentar omitir la etapa obligatoria `test`.
+- El check obligatorio de `main` (`Resultado del control DevSecOps (main)`) debe fallar e impedir efectivamente el merge (aun cuando `Integración post-merge` haya aprobado en `dev`).
+- `Notificación Telegram` debe ejecutarse y enviar la alerta correspondiente.
+
+#### Resultado obtenido
+- **PR:** https://github.com/AlissonAyo/proyecto-integrador-devsecops/pull/32
+- **Workflow `DevSecOps PR` (#48 / #49):** https://github.com/AlissonAyo/proyecto-integrador-devsecops/actions/runs/49936816705?pr=32 (y re-ejecución al ajustar título: https://github.com/AlissonAyo/proyecto-integrador-devsecops/actions/runs/49936925284?pr=32)
+  - ❌ `Validación de ramas` — **Failed** ([Job](https://github.com/AlissonAyo/proyecto-integrador-devsecops/actions/runs/49936816705/job/153914344175?pr=32))
+  - ⏭️ `Modelo de minería de datos (VulnMiner)` — **Skipped**
+  - ⏭️ `Pruebas` — **Skipped**
+  - ⏭️ `Validación final de seguridad (main)` — **Skipped**
+  - ❌ `Resultado del control DevSecOps (main)` (**Required**) — **Failed** ([Job](https://github.com/AlissonAyo/proyecto-integrador-devsecops/actions/runs/49936816705/job/153914404605?pr=32))
+- **Botón `Merge pull request`:** deshabilitado (merge bloqueado).
+- **Workflow `Notificación Telegram` (#71):** https://github.com/AlissonAyo/proyecto-integrador-devsecops/actions/runs/49936962162 — ✅ **Success** ([Job](https://github.com/AlissonAyo/proyecto-integrador-devsecops/actions/runs/49936962162/job/153914856427)): `Notificación enviada a Telegram.` (con `PR_NUMERO: 32`, `RAMA: dev`, `PR_DESTINO: main`, `CONCLUSION: failure`).
+
+```text
+# Job: Validación de ramas (PR #32)
+Solicitud de integración: dev -> main (origen: AlissonAyo/proyecto-integrador-devsecops)
+Error: 'dev -> main' no está permitido. Únicas integraciones válidas: feature/<nombre> -> dev, dev -> test, test -> main.
+Error: Process completed with exit code 1.
+```
+
+#### Capturas (E05 — Ronda 2)
+- **PR #32 — Check `Resultado del control DevSecOps (main)` (`Required`) fallido y merge bloqueado:**
+  ![E05 Ronda 2 PR #32 merge bloqueado](./ronda2/E05/01_pr32_checks_merge_bloqueado.png)
+- **Log de `Validación de ramas`:**
+  ![E05 Ronda 2 Log Validación de ramas](./ronda2/E05/02_log_validacion_ramas.png)
+- **Log de `Notificación Telegram` (#71):**
+  ![E05 Ronda 2 Log Telegram](./ronda2/E05/03_log_telegram_enviado.png)
+
+---
+
 ## Parte 2 — Historial de Ejecución Anterior (Ronda 1 — PRs #4, #5, #6, #7)
 
 > Se conserva íntegro el registro de la primera ronda ejecutada antes de la corrección de checks por etapa (`PR #9`), la cual permitió detectar el incidente documentado en `docs/INCIDENTE-CHECK-COMPARTIDO.md`.
@@ -187,8 +225,8 @@ Error: Process completed with exit code 1.
 - [x] Escenarios ejecutados **uno por uno** (secuencialmente), esperando todos los controles y `Notificación Telegram` antes de iniciar el siguiente.
 - [x] Flujo único `feature/* → dev → test → main` verificado y respetado.
 - [x] Códigos de salida de VulnMiner verificados en ejecución real (`0` en E09, `2` en E08).
-- [x] Checks obligatorios por etapa (`Resultado del control DevSecOps (main)` en E04 y `Resultado del control DevSecOps (dev)` en E08 y E09) bloquearon efectivamente el merge.
-- [x] Notificaciones reales de Telegram verificadas en GitHub Actions (`Notificación enviada a Telegram.`) para E04 (#65), E08 (#67) y E09 (#68).
-- [x] Todos los PR de prueba (#28, #29, #30) permanecen abiertos, sin aprobación y sin merge.
+- [x] Checks obligatorios por etapa (`Resultado del control DevSecOps (main)` en E04 y E05; `Resultado del control DevSecOps (dev)` en E08 y E09) bloquearon efectivamente el merge.
+- [x] Notificaciones reales de Telegram verificadas en GitHub Actions (`Notificación enviada a Telegram.`) para E04 (#65), E08 (#67), E09 (#68) y E05 (#71).
+- [x] Todos los PR de prueba (#28, #29, #30, #32) permanecen abiertos, sin aprobación y sin merge.
 - [x] No se modificaron workflows, protecciones ni ramas compartidas (`dev`, `test`, `main`).
 - [x] Historial de Ronda 1 conservado intacto.
