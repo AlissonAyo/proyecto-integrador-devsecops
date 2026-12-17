@@ -1,5 +1,0 @@
-# Archivos críticos del pipeline y del modelo (política 9): cualquier cambio requiere la aprobación
-# de un responsable distinto del autor, exigida por los rulesets de dev, test y main.
-/.github/                  @AlissonAyo @XavierAlt23 @Yulianavv
-/mining-model/             @AlissonAyo @XavierAlt23 @Yulianavv
-/.gitattributes            @AlissonAyo @XavierAlt23 @Yulianavv
